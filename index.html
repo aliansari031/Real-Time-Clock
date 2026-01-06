@@ -1,0 +1,164 @@
+ <!DOCTYPE html>
+<html lang="ur">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Real-Time Clock</title>
+  <style>
+    :root{
+      --bg: linear-gradient(135deg,#0f172a 0%, #0b3a5b 100%);
+      --card: rgba(255,255,255,0.06);
+      --glass: rgba(255,255,255,0.06);
+      --accent: #60a5fa;
+      --muted: rgba(255,255,255,0.7);
+    }
+
+    *{box-sizing:border-box}
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background:var(--bg);
+      color:white;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+
+    .clock {
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      border-radius:18px;
+      padding:28px 36px;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:14px;
+      width:320px;
+      max-width:92vw;
+      text-align:center;
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .brand{
+      font-size:14px;
+      color:var(--muted);
+      letter-spacing:0.6px;
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+    .dot{
+      width:10px;height:10px;border-radius:50%;
+      background:linear-gradient(180deg,var(--accent), #3b82f6);
+      box-shadow:0 6px 18px rgba(59,130,246,0.18);
+    }
+
+    .time {
+      font-weight:700;
+      font-size:56px;
+      line-height:1;
+      letter-spacing:1px;
+      display:flex;
+      align-items:baseline;
+      gap:8px;
+    }
+
+    .time .unit{
+      min-width:68px;
+      display:inline-block;
+    }
+
+    .ampm {
+      font-size:14px;
+      font-weight:600;
+      color:var(--muted);
+      margin-left:6px;
+    }
+
+    .label-row{
+      display:flex;
+      gap:16px;
+      width:100%;
+      justify-content:center;
+      color:rgba(255,255,255,0.6);
+      font-size:13px;
+      margin-top:6px;
+    }
+
+    .label{
+      min-width:68px;
+      text-align:center;
+    }
+
+    /* Small screens */
+    @media (max-width:360px){
+      .time{font-size:44px}
+      .time .unit{min-width:58px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="clock" role="group" aria-label="Digital clock">
+      <div class="brand"><span class="dot" aria-hidden="true"></span> Real Time Clock</div>
+
+      <div class="time" id="time">
+        <span class="unit" id="hours">00</span>
+        <span class="unit" id="minutes">00</span>
+        <span class="unit" id="seconds">00</span>
+        <span class="ampm" id="ampm">AM</span>
+      </div>
+
+      <div class="label-row" aria-hidden="true">
+        <div class="label">Hours</div>
+        <div class="label">Minutes</div>
+        <div class="label">Seconds</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // helper to pad numbers
+    function pad(n){ return n < 10 ? '0' + n : String(n); }
+
+    // update clock immediately and then each second
+    function updateClock() {
+      const now = new Date();
+
+      let hours = now.getHours(); // 0-23
+      const minutes = now.getMinutes();
+      const seconds = now.getSeconds();
+
+      // If you want 12-hour format, uncomment following lines:
+      // const ampm = hours >= 12 ? 'PM' : 'AM';
+      // hours = hours % 12;
+      // if (hours === 0) hours = 12;
+
+      // Keep 24-hour format; if you prefer 12-hour use above block
+      const ampm = hours >= 12 ? 'PM' : 'AM';
+
+      // Show hours with two digits (00-23 for 24h or 01-12 for 12h)
+      const hoursStr = pad(hours);
+      const minutesStr = pad(minutes);
+      const secondsStr = pad(seconds);
+
+      document.getElementById('hours').textContent = hoursStr;
+      document.getElementById('minutes').textContent = minutesStr;
+      document.getElementById('seconds').textContent = secondsStr;
+      document.getElementById('ampm').textContent = ampm;
+    }
+
+    // Run once now, then every 1s
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
